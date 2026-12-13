@@ -1,0 +1,35 @@
+# Riot API key, site password and other personal settings: never commit or share
+config/
+.env
+
+# Raw data, kept on this computer only:
+# - data/raw/riot/: Riot API match files (contain player ids)
+# - data/raw/lolchess/: snapshot of a third-party site's page data (not redistributed)
+# - data/raw/ddragon/: Data Dragon downloads (fetch again with scripts/fetch_ddragon.py)
+data/raw/
+
+# Site data: only the encrypted bundle is public. This repository and its GitHub Pages site are
+# public, so they get just site/data/locked.json, which scripts/lock_site.mjs encrypts with the
+# site password (kept in config/). Everything else in site/data/ stays on this computer:
+# set19.json (game data built from Data Dragon and a lolchess snapshot) and ladder_*.json
+# (Riot API stats pulled with a development key, which may not be shown in a public product).
+site/data/*
+!site/data/locked.json
+# copies of the unencrypted data written elsewhere (for example with --out)
+set19.json
+ladder_*.json
+
+# Claude Code local state can hold personal permissions and paths (launch.json is shared)
+.claude/*
+!.claude/launch.json
+
+# Logs can contain player ids or Riot IDs from error messages
+*.log
+
+__pycache__/
+*.pyc
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

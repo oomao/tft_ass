@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>過渡路線 · TFT 第 19 季</title>
+  <meta name="claude:search" content="聯盟戰棋（TFT）第 19 季的個人裝備過渡筆記。點選手上的散件，會列出能合成的成裝，以及前、中、後期適合拿這件裝的英雄和推薦路線，依數值模擬、自己的強弱評價和台服高分局結算名次排序。深色介面，左邊是散件和裝備圖示，右邊是英雄卡片和名次標籤。類似出裝查詢、裝備路線表或 tier list。">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◆</span>
+      <div>
+        <h1>過渡路線</h1>
+        <p id="meta" class="meta">TFT 第 19 季</p>
+      </div>
+    </div>
+    <p id="badge" class="badge">載入中…</p>
+  </header>
+
+  <p id="boot" class="boot" role="status">載入中…</p>
+
+  <section id="gate" class="gate" hidden>
+    <form id="gate-form" class="gate-card" aria-labelledby="gate-title">
+      <h2 id="gate-title">私人頁面</h2>
+      <p>輸入密碼才看得到內容。</p>
+      <label for="gate-pass">密碼</label>
+      <input id="gate-pass" name="password" type="password" autocomplete="current-password" aria-describedby="gate-msg" required>
+      <label class="remember"><input id="gate-remember" type="checkbox"> 記住這台裝置（自己的電腦或手機才勾）</label>
+      <button type="submit">進入</button>
+      <p id="gate-msg" class="gate-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <main class="layout">
+    <aside class="panel controls">
+      <section>
+        <h2>我手上的散件</h2>
+        <div id="components" class="comp-grid"></div>
+        <div id="bag" class="bag"></div>
+        <p id="comp-tips" class="tips"></p>
+      </section>
+      <section>
+        <h2>可以合成</h2>
+        <div id="craftable" class="item-list"></div>
+      </section>
+      <section>
+        <h2>全部成裝 <small>亮的可以合、半亮的差一件</small></h2>
+        <div id="all-items" class="item-grid"></div>
+        <details class="others">
+          <summary>徽章與棋手道具</summary>
+          <div id="other-items" class="item-grid"></div>
+        </details>
+      </section>
+    </aside>
+
+    <section id="view" class="view" aria-live="polite" tabindex="-1">
+      <p class="placeholder">載入中…</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p id="sources"></p>
+    <p id="gate-out-row" hidden><button id="gate-out" class="link" type="button">鎖上（這台裝置忘記密碼，開著的分頁也會鎖）</button></p>
+    <p>本頁不是 Riot Games 官方產品，也未經 Riot Games 認可。Teamfight Tactics 與相關名稱、圖示為 Riot Games, Inc. 的商標或註冊商標。</p>
+    <p lang="en">Personal TFT Transition Notes isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+  </footer>
+
+  <div id="tip" class="tip" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

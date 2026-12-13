@@ -1,0 +1,40 @@
+# 把 site/ 發布到 GitHub Pages。資料是加密的（site/data/locked.json），要輸入密碼才看得到。
+# 第一次要在 GitHub 倉庫的 Settings → Pages → Build and deployment → Source 選「GitHub Actions」。
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # 保險：只有清單裡的檔案能發布，資料一定要是加密過的（scripts/check_public.py）。
+      # 真正擋住沒加密資料的是 .gitignore 和 commit 前的檢查：倉庫是公開的，推上去就看得到了。
+      - name: Check that only allowed files and encrypted data are published
+        run: python3 -I scripts/check_public.py --site site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

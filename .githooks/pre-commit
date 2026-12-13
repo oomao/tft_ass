@@ -1,0 +1,4 @@
+#!/bin/sh
+# 這個倉庫是公開的：commit 前檢查要推上去的檔案（不能有沒加密的資料、密碼或金鑰）。
+# 第一次在這台電腦用時執行一次：git config core.hooksPath .githooks
+exec python -I scripts/check_public.py

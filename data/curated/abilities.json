@@ -1,0 +1,5021 @@
+{
+ "_note": "技能換算成 site/sim.js 用的數字。依 data/raw/lolchess/19.1c/game_facts.json 的技能說明整理（2026-12-13，第 19 季 19.1c）：先換算一次，再由另一輪逐項對照原文檢查修正。v 是 1/2/3 星在基礎數值下的數字，buff/減傷是比例；欄位意義見 site/sim.js。confidence 是換算的把握程度，assumptions 寫解讀方式，unmodeled 是沒算進去的機制。",
+ "units": {
+  "DA_19_Ahri": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      27,
+      40,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 6,
+     "when": "first",
+     "note": "魅火×6（首次施放）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      27,
+      40,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 8,
+     "when": "later",
+     "note": "1★/2★魅火×8（第2次起）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 10,
+     "when": "later",
+     "note": "3★魅火×10（第2次起）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      27,
+      40,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 2,
+     "nth": 3,
+     "note": "1★/2★第3次+2道（共10道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 4,
+     "nth": 3,
+     "note": "3★第3次+4道（心流共14道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "nth": 3,
+     "note": "3★第3次心流愛心"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      27,
+      40,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 4,
+     "nth": 4,
+     "note": "第4次+4道（1★/2★共12道，3★共14道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "nth": 4,
+     "note": "3★第4次心流愛心"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      27,
+      40,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 6,
+     "nth": 5,
+     "note": "1★/2★第5次+6道（心流共14道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 4,
+     "nth": 5,
+     "note": "3★第5次+4道（心流共14道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      235,
+      350,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "nth": 5,
+     "note": "第5次心流愛心"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心流狀態提升跑速",
+    "第6次以後部分施放（應為心流）未精確建模（nth循環）"
+   ],
+   "assumptions": "魅火射出後不消耗：1★/2★每次施放後+2道（6→8→10→12→14，第5次施放起心流），3★每次+4道（6→10→14，第3次施放起心流）；心流施放＝愛心＋14道魅火分散於2格內（總量相同）。以when/nth重現前5次施放，並以分星級v（不適用的星級填0）區分1★/2★與3★的序列。",
+   "confidence": "medium"
+  },
+  "DA_AkaliKDA19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      70,
+      105,
+      5000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2.5,
+     "hits": 1,
+     "note": "滑板（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      10,
+      15,
+      999
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2.5,
+     "hits": 1,
+     "note": "滑板（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      227.5,
+      341.25,
+      16250
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 5,
+     "hits": 1,
+     "nth": 3,
+     "note": "點燃（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      32.5,
+      48.75,
+      3246.75
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 5,
+     "hits": 1,
+     "nth": 3,
+     "note": "點燃（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "油漆10%易傷（對敵減益，全隊受益）"
+   ],
+   "assumptions": "點燃＝滑板傷害的325%，分別換算物攻與魔攻部分，且每次施放都會滑板。每次滑板以最長一列2.5名計並優先未上色敵軍，推定第3次施放時5名敵軍都已上色。",
+   "confidence": "medium"
+  },
+  "DA_Akali_TrueDamage19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      550,
+      835,
+      9999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "斬擊"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      560,
+      875,
+      9999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "note": "爆炸傷害（分攤）"
+    },
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "scale": "none",
+     "duration": 0.75,
+     "note": "施放時30%續戰力"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "斬擊對坦克額外50%傷害",
+    "施放時不會成為普攻的目標",
+    "B面被動：參與擊殺獲得玩家生命"
+   ],
+   "assumptions": "斬擊後瞬移投彈，lock取瞬移0.75秒；續戰力只在施放期間，持續時間同取0.75秒。炸彈由範圍內敵軍分攤，只計一次總量。",
+   "confidence": "medium"
+  },
+  "DA_Alistar19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      285,
+      320,
+      2000
+     ],
+     "scale": "AP",
+     "note": "治療"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1.5,
+      1.75,
+      8
+     ],
+     "scale": "none",
+     "targets": 4,
+     "note": "擊飛"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      100,
+      150,
+      2500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 4,
+     "note": "猛擊（目標3格範圍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "治療依已損失生命最多提升100%"
+   ],
+   "assumptions": "擊飛與傷害作用於目標3格範圍內的敵軍，依表以4名計；治療只計基礎值。",
+   "confidence": "high"
+  },
+  "DA_Alune19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      315,
+      475,
+      2250
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "聚光燈（目標）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      340,
+      510,
+      2750
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "note": "2格內分攤傷害"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心鋼之聲升級（5次爆破）",
+    "目標死亡時溢出傷害由最近2名敵軍分攤"
+   ],
+   "assumptions": "分攤傷害是2格內所有敵軍共享的總量，只計一次。",
+   "confidence": "high"
+  },
+  "DA_Amumu19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      450,
+      575,
+      725
+     ],
+     "scale": "AP",
+     "note": "治療"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      100,
+      150,
+      240
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 4,
+     "note": "繃帶（最靠近4名）"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1.25,
+      1.5,
+      1.75
+     ],
+     "scale": "none",
+     "targets": 4,
+     "note": "暈眩"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "治療對象為自身；最靠近的4名敵軍以4名計。",
+   "confidence": "high"
+  },
+  "DA_Annie19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      325,
+      375,
+      525
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      80,
+      120,
+      180
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 1,
+     "note": "火焰（扇形）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      0
+     ],
+     "pctMaxHp": [
+      0.01,
+      0.01,
+      0.01
+     ],
+     "scale": "none",
+     "dtype": "true",
+     "targets": 2,
+     "hits": 4,
+     "duration": 4,
+     "note": "燃燒（每秒1%）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "重創"
+   ],
+   "assumptions": "扇形以 2 名計；燃燒依同資料裝備說明的關鍵字定義為每秒造成目標最大生命 1% 的真實傷害，持續 4 秒計 4 次（不隨魔攻縮放）。",
+   "confidence": "high"
+  },
+  "DA_Aphelios19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      315,
+      475,
+      3000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 3,
+     "note": "魔彈（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      60,
+      90,
+      300
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 3,
+     "note": "魔彈（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      47.25,
+      71.25,
+      3000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 16,
+     "note": "閃電傷害（16發分裂，物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      9,
+      13.5,
+      300
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 16,
+     "note": "閃電傷害（16發分裂，魔攻部分）"
+    },
+    {
+     "kind": "buff",
+     "stat": "AS",
+     "v": [
+      0.75,
+      0.75,
+      0.75
+     ],
+     "scale": "none",
+     "duration": 4,
+     "note": "4秒內+75%攻速"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      9,
+      14,
+      200
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "環型飛刃傷害（平均1枚）"
+    }
+   ],
+   "unmodeled": [
+    "環型飛刃逐步累積（以平均每次普攻1枚近似）",
+    "15枚時+30%物攻與無限射程",
+    "心鋼之聲升級：開場裝備5枚飛刃"
+   ],
+   "assumptions": "飛刃每4次普攻+1枚，引擎無法逐步累積；基礎攻速15秒約12次普攻、平均每次約1枚，故以每次普攻1枚計。16發分裂魔彈呈散射，若照「沿途穿透」每發2.5名會變成40次命中而高估，故比照分散射彈每發命中1名，並以16發為總數（原文也可能指每發各分裂16發）。",
+   "confidence": "low"
+  },
+  "DA_Ashe19": {
+   "trigger": "mana",
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "empower",
+     "v": [
+      35,
+      53,
+      80
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 3,
+     "attacks": 6,
+     "replace": true,
+     "asBonus": 0.5,
+     "note": "連射3支箭"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "攻速加成中隨魔攻縮放的 20% 部分（固定以基礎 50% 計）"
+   ],
+   "assumptions": "接下來 6 次普攻各改為連射 3 支箭（hits 3，取代該次普攻傷害）；施放後持續普攻（lock 0），攻速加成取基礎值 50%（30% 固定 + 20% 魔攻縮放）。",
+   "confidence": "medium"
+  },
+  "DA_Aurora19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      320,
+      480,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "生命最高的2名"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      95,
+      145,
+      1500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 0.5,
+     "note": "其餘命中敵軍"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "瞬移離開後再瞬移返回"
+   ],
+   "assumptions": "衝擊波沿最佳直線穿透，依表約命中2.5名：生命最高的2名吃主要傷害，其餘約0.5名吃次要傷害；若「其餘敵軍」指全場其他敵軍，則次要傷害被低估。",
+   "confidence": "medium"
+  },
+  "DA_Bard19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      265,
+      400,
+      690
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1.945,
+     "note": "米普浪潮（穿透遞減）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "號角：施放產生經驗值",
+    "號角：普攻額外魔力（未給數值）"
+   ],
+   "assumptions": "沿途穿透以2.5名計，每穿透一名傷害×0.7（最低25%）：hits = 1 + 0.7 + 0.5×0.49 = 1.945、targets 1。號角的普攻額外魔力沒有數值，未計入。",
+   "confidence": "medium"
+  },
+  "DA_BaronNashor19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "cc",
+     "v": [
+      1,
+      1,
+      1
+     ],
+     "targets": 5,
+     "note": "擊飛所有敵軍"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      550,
+      825,
+      2475
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "split": true,
+     "note": "猛擊物理傷害（分攤）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      650,
+      1000,
+      3000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "note": "猛擊魔法傷害（分攤）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      35,
+      55,
+      250
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 32,
+     "note": "士兵普攻（8名×4次）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "召喚物本體（樂團士兵、預示者）"
+   ],
+   "assumptions": "「由所有敵軍分攤」同時套用於猛擊的物理與魔法傷害；8人樂團即8名士兵，各普攻4次（共32次單體），視為施放時結算。",
+   "confidence": "medium"
+  },
+  "DA_Braum19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      110,
+      198,
+      356
+     ],
+     "scale": "HP",
+     "duration": 4,
+     "note": "護盾（生命部分）"
+    },
+    {
+     "kind": "shield",
+     "v": [
+      275,
+      325,
+      375
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      300
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "猛擊地面（相鄰敵軍）"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "scale": "none",
+     "targets": 2,
+     "note": "暈眩"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "猛擊以布朗自身為中心，相鄰敵軍包含他的當前目標，所以按「1格內」計2名，而非排除目標的1.5名；護盾生命部分以總值減魔攻部分推得[110,198,356]（約10%最大生命）。",
+   "confidence": "high"
+  },
+  "DA_Briar19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      80,
+      120,
+      160
+     ],
+     "scale": "AP",
+     "note": "治療量"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      95,
+      145,
+      230
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "衝刺傷害（1格內）"
+    },
+    {
+     "kind": "empower",
+     "v": [
+      80,
+      120,
+      190
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "attacks": 3,
+     "replace": true,
+     "asBonus": 2,
+     "note": "劈斬傷害（取代普攻）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "踢出點心並衝向3格內最遠敵軍（位移）"
+   ],
+   "assumptions": "衝向點心視為位移施放（lock 0.75），1格範圍內以 2 名計；之後3次普攻改為劈斬（取代普攻傷害），期間攻速 +200%。",
+   "confidence": "high"
+  },
+  "DA_Camille19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      180,
+      270,
+      450
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "掃踢（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      60,
+      90,
+      135
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "掃踢（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "目標死亡時對下一個目標鋼鐵鉤射（90/135/210 物理傷害）"
+   ],
+   "assumptions": "扇形以 2 名計；掃踢拆成物攻 [180/270/450] 與魔攻 [60/90/135] 兩部分，皆為物理傷害。被動需目標死亡才觸發，屬擊殺條件效果，未計入。",
+   "confidence": "high"
+  },
+  "DA_DrMundo19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      130,
+      234,
+      0
+     ],
+     "scale": "HP",
+     "duration": 5,
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      425,
+      475,
+      0
+     ],
+     "scale": "none",
+     "duration": 5,
+     "note": "治療（固定部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      0,
+      0,
+      4212
+     ],
+     "scale": "HP",
+     "duration": 3.5,
+     "note": "3★治療（生命部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      0,
+      0,
+      3000
+     ],
+     "scale": "none",
+     "duration": 3.5,
+     "note": "3★治療（固定部分）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      13,
+      23,
+      0
+     ],
+     "scale": "HP",
+     "dtype": "magic",
+     "targets": 3,
+     "duration": 5,
+     "note": "每秒傷害（生命部分，2格內）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      12,
+      16,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "duration": 5,
+     "note": "每秒傷害（魔攻部分，2格內）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      0,
+      0,
+      168
+     ],
+     "scale": "HP",
+     "dtype": "magic",
+     "targets": 5,
+     "duration": 3.5,
+     "note": "3★每秒傷害（生命部分，5格內）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      0,
+      0,
+      50
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 5,
+     "duration": 3.5,
+     "note": "3★每秒傷害（魔攻部分，5格內）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "maxHp",
+     "v": [
+      0,
+      0,
+      12636
+     ],
+     "scale": "HP",
+     "note": "活力充沛+300%最大生命"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      0,
+      0,
+      4212
+     ],
+     "scale": "HP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "嗨翻全場傷害（生命部分）"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      0,
+      0,
+      1000
+     ],
+     "scale": "none",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "嗨翻全場傷害（固定部分）"
+    }
+   ],
+   "unmodeled": [
+    "1★/2★最大生命達3000時的活力充沛（需裝備或羈絆）"
+   ],
+   "assumptions": "活力充沛需最大生命≥3000：1★/2★基礎生命未達故不計，3★基礎4212已達故常駐。技能是持續回血加傷害光環、未寫停止普攻，lock取0.5；3★持續3.5秒、範圍5格（以全部5名計），治療與光環都另列3★專用效果。",
+   "confidence": "medium"
+  },
+  "DA_Draven19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      155,
+      235,
+      370
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "唱片傷害"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      125,
+      190,
+      300
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "split": true,
+     "duration": 3,
+     "stacks": true,
+     "note": "漩渦傷害（物攻部分）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      15,
+      25,
+      35
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "split": true,
+     "duration": 3,
+     "stacks": true,
+     "note": "漩渦傷害（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "漩渦每秒總傷害由1格內敵軍均分（split），持續3秒，拆成物攻與魔攻兩部分，兩部分都是物理傷害；每次施放各留下一個獨立漩渦。",
+   "confidence": "high"
+  },
+  "DA_Ekko19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      125,
+      150,
+      200
+     ],
+     "scale": "AP",
+     "note": "額外治療"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      230,
+      345,
+      675
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "note": "傷害"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "dr",
+     "v": [
+      0.3,
+      0.3,
+      0.3
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "倒轉30%承受傷害"
+    }
+   ],
+   "unmodeled": [],
+   "assumptions": "被動會在4秒內回復（倒轉）承受傷害的30%，施放時一次回復剩下的部分，整體近似為30%減傷（實際是事後回復，略為高估）；主動「回復正在倒轉的傷害」已包含在這個近似裡。",
+   "confidence": "medium"
+  },
+  "DA_Elise19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "maxHp",
+     "v": [
+      280,
+      330,
+      400
+     ],
+     "scale": "AP",
+     "when": "first",
+     "note": "額外生命（蜘蛛形態）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      230,
+      300,
+      350
+     ],
+     "scale": "AP",
+     "when": "later",
+     "note": "治療（後續施放）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      90,
+      135,
+      200
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "蛛網"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "scale": "none",
+     "targets": 1,
+     "note": "暈眩"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "蛛網鎖定本回合造成最多傷害的敵軍"
+   ],
+   "assumptions": "第一次施放變身獲得額外生命，之後的施放改為治療，每次施放都會發射蛛網；蛛網只命中第一個敵軍，以單體計。",
+   "confidence": "high"
+  },
+  "DA_Evelynn19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      230,
+      345,
+      550
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "pen": 0.4,
+     "note": "主要傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      90,
+      135,
+      215
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 1,
+     "pen": 0.4,
+     "note": "次要傷害（半圓內其他敵軍）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "scale": "none",
+     "duration": 15,
+     "note": "迷霧籠罩續戰力"
+    }
+   ],
+   "unmodeled": [
+    "開場傳送到目標背後",
+    "迷霧籠罩期間無法被普攻指定",
+    "迷霧籠罩15秒後結束（被動不會到期，存活估算略為高估）"
+   ],
+   "assumptions": "半圓範圍依對照表以 2 名計；假設至少3名其他友軍存活，迷霧籠罩的50%續戰力涵蓋整場15秒。",
+   "confidence": "medium"
+  },
+  "DA_Ezreal19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      200,
+      300,
+      460
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "引爆（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      70
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "引爆（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      66,
+      99,
+      151.8
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "1格內爆炸（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      9.9,
+      14.85,
+      23.1
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "1格內爆炸（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心鋼之聲升級（引爆+25%傷害、每第3次施放改為2格範圍）"
+   ],
+   "assumptions": "主要傷害依數據拆為物攻200/300/460與魔攻30/45/70兩段；次要傷害為主要傷害的33%（兩段分別換算，合計76/114/175），1格內依表以2名（含目標）計。",
+   "confidence": "high"
+  },
+  "DA_Galio19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      110,
+      198,
+      356
+     ],
+     "scale": "HP",
+     "duration": 4,
+     "note": "護盾（生命部分）"
+    },
+    {
+     "kind": "shield",
+     "v": [
+      300,
+      350,
+      550
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      300
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "note": "傷害（最多傷害的敵軍）"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1,
+      1,
+      1
+     ],
+     "scale": "none",
+     "targets": 1,
+     "note": "暈眩"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "護盾生命部分＝總量410/548/906減去魔攻部分300/350/550，得110/198/356（約10%最大生命）；傷害與暈眩打在本場造成最多傷害的敵軍身上，以單體計。",
+   "confidence": "high"
+  },
+  "DA_Garen19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      156,
+      281,
+      505
+     ],
+     "scale": "HP",
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      375,
+      435,
+      2400
+     ],
+     "scale": "AP",
+     "note": "治療（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      70,
+      105,
+      2800
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "能量波"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "命中敵軍10%虛弱4秒（降低其造成的傷害）"
+   ],
+   "assumptions": "治療生命部分＝總值531/716/2905減魔攻部分（約12%最大生命）；能量波朝當前目標前進並命中沿途敵軍，依直線以2名計。",
+   "confidence": "medium"
+  },
+  "DA_Gnar19": {
+   "trigger": "attacks",
+   "n": 3,
+   "lock": 0,
+   "replacesAttack": true,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      270
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "岩石"
+    },
+    {
+     "kind": "buff",
+     "stat": "AS",
+     "v": [
+      0.09,
+      0.09,
+      0.09
+     ],
+     "scale": "AP",
+     "untilEnd": true,
+     "stacks": true,
+     "note": "每次岩石+9%攻速"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "第3下普攻變成岩石（取代該次普攻）；攻速加成未寫持續時間，依被動語意推定可疊加到戰鬥結束。",
+   "confidence": "medium"
+  },
+  "DA_Gragas19": {
+   "trigger": "mana",
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      300,
+      330,
+      370
+     ],
+     "scale": "AP",
+     "duration": 5,
+     "note": "每秒治療×5秒（魔攻部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      95,
+      170,
+      310
+     ],
+     "scale": "HP",
+     "duration": 5,
+     "note": "每秒治療×5秒（生命部分）"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      60,
+      80,
+      100
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "duration": 5,
+     "note": "額外傷害（魔攻部分）"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      57,
+      103,
+      185
+     ],
+     "scale": "HP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "duration": 5,
+     "note": "額外傷害（生命部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "每位3星K/DA友軍使兩效果提升12%"
+   ],
+   "assumptions": "每秒治療持續5秒，v填5秒總量（每秒值×5，總計395/500/680）並設duration 5；生命縮放部分以總值減魔攻部分推得（每秒治療19/34/62、額外傷害57/103/185，約2%與6%最大生命）。",
+   "confidence": "high"
+  },
+  "DA_Graves19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "empower",
+     "attacks": 2,
+     "replace": true,
+     "asBonus": 1.25,
+     "v": [
+      42,
+      63,
+      325
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 5,
+     "note": "散射子彈（物攻部分）"
+    },
+    {
+     "kind": "empower",
+     "attacks": 2,
+     "replace": true,
+     "v": [
+      5,
+      7,
+      35
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 5,
+     "note": "散射子彈（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "衝刺至目標身邊",
+    "擊殺時額外強化1次普攻"
+   ],
+   "assumptions": "扇形散射的5發子彈視為分散射彈，每發命中1名（每次強化普攻共5發）；施放含衝刺故 lock 取0.75；125%攻速只標在物攻部分以免重複計算。",
+   "confidence": "medium"
+  },
+  "DA_Gwen19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      90,
+      135,
+      4000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "橫列傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      870,
+      1375,
+      8000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "note": "分攤傷害"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      60,
+      90,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "額外傷害"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      22,
+      35,
+      500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "扇形傷害（其他敵軍）"
+    }
+   ],
+   "unmodeled": [
+    "衝向新目標",
+    "命中1名以下時返還魔力"
+   ],
+   "assumptions": "橫向剪擊比照直線以2名計；扇形傷害只打目標以外的敵軍，扇形2名扣除目標以1名計。分攤傷害未標類型，依同技能推定為魔法傷害。",
+   "confidence": "medium"
+  },
+  "DA_Illaoi19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      300,
+      350,
+      550
+     ],
+     "scale": "AP",
+     "note": "治療"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      270
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "2格直線傷害"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "任務：聲望累積（與金錢相關）",
+    "白金晉升：15%續戰力、施放改為掉落金錢"
+   ],
+   "assumptions": "2格直線依表以2名計；白金需跨多場玩家戰鬥累積175聲望，2-3階段不會達成，故不計其15%續戰力。",
+   "confidence": "high"
+  },
+  "DA_Janna19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      155,
+      250,
+      9999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "note": "天界龍族（最多3名）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      1950,
+      3000,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 5,
+     "duration": 45,
+     "nth": 4,
+     "note": "天界疾風（第4次施放後）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      9000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 5,
+     "duration": 45,
+     "when": "first",
+     "note": "3★天界疾風（首次施放後）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "天界疾風為45秒內對每名敵軍的持續傷害；1★/2★於第4次施放觸發（以每第4次施放表示），3★首次施放即觸發，故拆成兩個效果。",
+   "confidence": "high"
+  },
+  "DA_Jax19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      200,
+      300,
+      480
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "盾擊"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      28.57,
+      42.86,
+      68.57
+     ],
+     "scale": "AP",
+     "note": "回復傷害20%"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "提升攻速至戰鬥結束（未給數值）",
+    "電子舞曲升級：雷射光束"
+   ],
+   "assumptions": "治療為實際造成傷害的20%，以目標魔防40換算（傷害×100/140）得28.57/42.86/68.57；攻速提升未給數值故未納入，可能低估其施放頻率。",
+   "confidence": "medium"
+  },
+  "DA_Jhin19": {
+   "trigger": "attacks",
+   "n": 4,
+   "lock": 0,
+   "replacesAttack": true,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      80,
+      120,
+      744
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "第4下強化（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      14,
+      21,
+      104
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "第4下強化（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      25,
+      38,
+      124
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 6,
+     "note": "小提琴累積額外傷害"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "convertAS",
+     "v": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "scale": "none",
+     "note": "1%額外攻速轉0.8%物攻"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      25,
+      38,
+      124
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "小提琴同步攻擊"
+    }
+   ],
+   "unmodeled": [
+    "小提琴迷倒目標4秒",
+    "第4輪連擊起小提琴留場、無限射程、攻擊穿透（每命中一名-60%）"
+   ],
+   "assumptions": "每下普攻召喚1把小提琴，與已召喚的一起攻擊，第4下後重置，故每輪4下共1+2+3+4=10次小提琴傷害（每下1次記在被動，其餘6次併入第4下）；第4下強化取代該次普攻。",
+   "confidence": "low"
+  },
+  "DA_Jinx19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      43,
+      65,
+      350
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hitsPerAS": 12.5,
+     "note": "飛彈（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      6,
+      9,
+      30
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hitsPerAS": 12.5,
+     "note": "飛彈（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "飛彈確切數量未提供（隨攻速增加）"
+   ],
+   "assumptions": "說明文字沒有給飛彈數量，只標示隨攻速增加；暫估基礎0.8攻速約10枚（每1.0攻速12.5枚），需實測校正；飛彈分散打鄰近敵軍，每枚命中1名。",
+   "confidence": "low"
+  },
+  "DA_KSante19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      550,
+      650,
+      800
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1.25,
+      1.25,
+      1.25
+     ],
+     "scale": "none",
+     "note": "推擊暈眩"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      150,
+      225,
+      360
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "重擊傷害"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心鋼之聲升級（25雙防、普攻額外物理傷害）",
+    "嘲諷鄰近敵軍",
+    "衝刺推擊（位移）"
+   ],
+   "assumptions": "向目標衝刺視為位移施放（lock 0.75）；推擊暈眩只作資訊用，重擊是單體物理傷害。",
+   "confidence": "high"
+  },
+  "DA_Kaisa19": {
+   "trigger": "mana",
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "buff",
+     "stat": "AS",
+     "v": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "stacks": true,
+     "note": "主動+15%攻速"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      35,
+      53,
+      85
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 3,
+     "every": 3,
+     "untilEnd": true,
+     "note": "飛彈（物攻部分）"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      6,
+      9,
+      15
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 3,
+     "every": 3,
+     "untilEnd": true,
+     "note": "飛彈（魔攻部分）"
+    }
+   ],
+   "unmodeled": [],
+   "assumptions": "被動每3次普攻發射3枚飛彈，原文沒寫「各」，推定每枚各造成41/62/100（hits 3），該次普攻照常造成傷害。主動+15%攻速持續到戰鬥結束，不疊加的話重複施放沒有效果，推定可以疊加。",
+   "confidence": "medium"
+  },
+  "DA_Karthus19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      440,
+      660,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "安魂曲"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "目標死亡時以70%效果重新施放"
+   ],
+   "assumptions": "「短暫延遲」未給秒數，以瞬發施放0.5秒計。",
+   "confidence": "high"
+  },
+  "DA_Katarina19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      285
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "note": "旋轉傷害（相鄰敵軍）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      240,
+      360,
+      610
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "開膛破肚（當前目標）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "迷倒狀態8秒（賦予古典樂英雄加成）"
+   ],
+   "assumptions": "旋轉斬擊的相鄰敵軍依對照表以 1.5 名計，開膛破肚只打當前目標；迷倒屬古典樂羈絆加成，未計入。",
+   "confidence": "high"
+  },
+  "DA_Kayle19": {
+   "trigger": "mana",
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "buff",
+     "stat": "AS",
+     "v": [
+      0.8,
+      0.8,
+      0.8
+     ],
+     "scale": "none",
+     "duration": 4,
+     "note": "4秒內+80%攻速"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      45,
+      68,
+      480
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "duration": 4,
+     "note": "每次普攻召喚一把劍（劍刃傷害）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      180,
+      270,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "note": "劍雨（2格內所有敵軍）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      45,
+      67,
+      500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "被動傷害"
+    }
+   ],
+   "unmodeled": [
+    "無限射程"
+   ],
+   "assumptions": "施放期間持續普攻（lock 0）；劍刃傷害以每次普攻計；劍雨未標類型，依魔攻縮放推定為魔法傷害。",
+   "confidence": "medium"
+  },
+  "DA_Kayn19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      105,
+      160,
+      240
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "衝刺揮擊（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      25,
+      45
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "衝刺揮擊（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心鋼之聲升級（詭影刺客：無法指定、35%額外魔法傷害）",
+    "衝刺位移"
+   ],
+   "assumptions": "傷害拆成物攻 105/160/240 與魔攻 15/25/45 兩部分，皆為物理傷害；2格直線以 2 名計，衝刺鎖定 0.75 秒。",
+   "confidence": "high"
+  },
+  "DA_Kennen19": {
+   "trigger": "none",
+   "lock": 0,
+   "onCast": [],
+   "passive": [
+    {
+     "kind": "dr",
+     "v": [
+      7,
+      7,
+      7
+     ],
+     "scale": "none",
+     "flat": true,
+     "untilEnd": true,
+     "note": "傷害減免（固定部分）"
+    },
+    {
+     "kind": "dr",
+     "v": [
+      6,
+      9,
+      14
+     ],
+     "scale": "AP",
+     "flat": true,
+     "untilEnd": true,
+     "note": "傷害減免（魔攻部分）"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      12,
+      18,
+      30
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "untilEnd": true,
+     "note": "每秒電擊相鄰敵軍"
+    }
+   ],
+   "unmodeled": [],
+   "assumptions": "最大法力為 0，沒有主動施放，只有被動；每次受到傷害固定減少 7 + 魔攻部分 6/9/14（合計 13/16/21），電擊的相鄰敵軍依對照表以 1.5 名計。",
+   "confidence": "high"
+  },
+  "DA_Kobuko19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      280,
+      360,
+      480
+     ],
+     "scale": "AP",
+     "duration": 8,
+     "note": "嗨起來治療（魔攻部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      56,
+      104,
+      184
+     ],
+     "scale": "HP",
+     "duration": 8,
+     "note": "嗨起來治療（生命部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "被動：最強柯布柯獲得我方超流行熱潮75%的額外生命（無數值）"
+   ],
+   "assumptions": "每秒治療 42/58/83 = 魔攻 35/45/60 + 生命部分（總量減魔攻部分得 7/13/23）；v 為 8 秒總量（每秒值×8），分攤於持續時間。",
+   "confidence": "medium"
+  },
+  "DA_LeeSin19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      200,
+      320,
+      9900
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "神龍猛擊（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      20,
+      660
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "神龍猛擊（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      80,
+      128,
+      3960
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "神龍猛擊40%（2格內其他敵軍）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      6,
+      8,
+      264
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "神龍猛擊40%（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      270,
+      432,
+      13365
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "狂風旋擊（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      20.25,
+      27,
+      891
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "狂風旋擊（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      135,
+      216,
+      6682.5
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1.5,
+     "note": "狂風旋擊50%（相鄰敵軍）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      10.125,
+      13.5,
+      445.5
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1.5,
+     "note": "狂風旋擊50%（魔攻部分）"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      1,
+      1,
+      10
+     ],
+     "targets": 1,
+     "note": "擊飛"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      450,
+      720,
+      0
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "when": "later",
+     "note": "星界重拳（第2次施放起，物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      33.75,
+      45,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "when": "later",
+     "note": "星界重拳（第2次施放起，魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      22275
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "3★星界重拳（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      1485
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "3★星界重拳（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "連招延長段數未給（第3次起可能更長）",
+    "已標記目標的星界重拳400%額外真實傷害",
+    "3★連招99段（僅計前3段）"
+   ],
+   "assumptions": "首次施放2段（神龍猛擊、狂風旋擊）；「後續施放延長連招」未給段數，取最少+1段，第2次起加星界重拳；3★連招99段，首次施放就含星界重拳。連招時長未給，lock比照衝刺取0.75；2格內其他敵軍以3名扣除目標計2名。",
+   "confidence": "low"
+  },
+  "DA_Leona19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      625,
+      775,
+      2000
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      50,
+      75,
+      1500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 7,
+     "note": "光束（每道）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      1500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 18,
+     "note": "3星額外18道光束"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "每道光束降低目標4點魔防"
+   ],
+   "assumptions": "每道光束命中1名鄰近敵軍；3星光束數不同（25道），多出的18道另列一個效果（1/2星為0）。",
+   "confidence": "high"
+  },
+  "DA_Lillia19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      305,
+      375,
+      575
+     ],
+     "scale": "AP",
+     "note": "治療量"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      270
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "傷害（1格範圍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "10%虛弱（降低敵軍傷害增幅）持續5秒"
+   ],
+   "assumptions": "攻擊目標並對1格範圍內敵軍造成魔法傷害，以2名計；治療為施放時瞬間回復自身。",
+   "confidence": "high"
+  },
+  "DA_Locke19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      22,
+      400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 3,
+     "note": "咒釘傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      125,
+      185,
+      2500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "note": "最終傷害"
+    },
+    {
+     "kind": "buff",
+     "stat": "amp",
+     "v": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "stacks": true,
+     "note": "標記增傷每層+15%"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      50,
+      75,
+      500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "普攻附加傷害"
+    }
+   ],
+   "unmodeled": [
+    "傳送到4格內最遠的敵軍身邊",
+    "增傷只對被標記的敵軍有效"
+   ],
+   "assumptions": "3根咒釘各命中1名；標記每層+15%，以每次施放+15%並疊加到戰鬥結束估計（咒釘可能一次疊多層，但每次施放都會換到最遠的敵軍，兩者大致抵銷）。",
+   "confidence": "medium"
+  },
+  "DA_Lucian19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      90,
+      135,
+      205
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 2,
+     "note": "子彈（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      8,
+      12,
+      18
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 2,
+     "note": "子彈（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "衝刺位移"
+   ],
+   "assumptions": "先衝刺再射擊，鎖定以0.75秒計；每發拆為物攻90/135/205與魔攻8/12/18兩段，共2發打同一目標。",
+   "confidence": "high"
+  },
+  "DA_Lulu19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "aura",
+     "v": [
+      20,
+      30,
+      45
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "duration": 5,
+     "nth": 2,
+     "note": "究極鍊化傷害（友軍相鄰敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "幻想曲：給友軍的遞減攻速80%/90%/100%",
+    "幻想曲：友軍普攻附加20/30/45魔法傷害（由友軍普攻造成）",
+    "究極鍊化：給友軍的生命175/260/395"
+   ],
+   "assumptions": "依描述順序推定第1次施放為幻想曲、第2次為究極鍊化並輪流，故傷害光環設為每第2次施放；光環以受益友軍身旁相鄰敵軍1.5名計（假設該友軍正與敵軍接戰）。",
+   "confidence": "medium"
+  },
+  "DA_Lux19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      300,
+      450,
+      675
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      160,
+      240,
+      360
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "次要傷害（另一名鄰近敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "目標死亡時獲得8魔力"
+   ],
+   "assumptions": "光束分裂後打主目標與另一名鄰近敵軍，各以1名計。",
+   "confidence": "high"
+  },
+  "DA_Malzahar19": {
+   "trigger": "mana",
+   "lock": 2,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      275,
+      415,
+      660
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "duration": 2,
+     "pen": 0.3,
+     "note": "光束（2秒）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      36,
+      54,
+      86
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 4,
+     "duration": 2,
+     "pen": 0.3,
+     "note": "範圍傷害（爆炸4次）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "削抗對隊友傷害的增益"
+   ],
+   "assumptions": "光束和4次爆炸都在2秒引導內完成（lock 2）；爆炸以目標為中心的1格範圍計2名。30%削抗以 pen 0.3 套用在這次施放的魔法傷害上（第一次爆炸前的少量傷害會略為高估），普攻是物理傷害，不受影響。",
+   "confidence": "medium"
+  },
+  "DA_Mel19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      19,
+      29,
+      200
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 30,
+     "note": "射彈（每枚）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      200
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 30,
+     "note": "3★額外30枚射彈"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "藍調層數增傷（每3層+5%）"
+   ],
+   "assumptions": "射彈分散打最近3名敵軍，總傷＝每枚傷害×枚數（targets 1、hits 30），3★的60枚以額外一組30枚表示。依文意每枚射彈附加1層藍調（每次施放每名目標約10層，3★約20層），增傷隨施放累積，引擎無法表示，未計入；第2次以後的施放會被明顯低估。",
+   "confidence": "medium"
+  },
+  "DA_MissFortune19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      150,
+      225,
+      1337
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 4.1731,
+     "note": "彈珠（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      25,
+      908
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 4.1731,
+     "note": "彈珠（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "彈珠共造成12次傷害，依0.7^k遞減、最低20%，合計約4.173次全額傷害；物攻與魔攻部分分成兩個效果，皆為物理傷害。",
+   "confidence": "high"
+  },
+  "DA_Mordekaiser19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      100,
+      150,
+      800
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2.5,
+     "note": "利爪（寬廣直線）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      25,
+      37.5,
+      200
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2.5,
+     "note": "最近4名額外25%"
+    },
+    {
+     "kind": "buff",
+     "stat": "omnivamp",
+     "v": [
+      0.2,
+      0.2,
+      0.2
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "全能吸血20%"
+    },
+    {
+     "kind": "empower",
+     "v": [
+      315,
+      500,
+      3000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "attacks": 99,
+     "replace": true,
+     "untilEnd": true,
+     "note": "猛擊（目標）"
+    },
+    {
+     "kind": "empower",
+     "v": [
+      70,
+      105,
+      1500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "attacks": 99,
+     "replace": true,
+     "untilEnd": true,
+     "note": "猛擊（2格內其他敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "短暫40%續戰力（未寫持續時間）",
+    "拉近敵軍",
+    "+1攻擊距離"
+   ],
+   "assumptions": "額外25%套用在寬廣直線命中的2.5名；猛擊取代普攻到戰鬥結束，引擎的強化普攻不支援 untilEnd，故以 attacks 99 表示；2格內其他敵軍以3減去目標計為2，範圍傷害依同技能推定為魔法。再次施放仍有利爪傷害，故全能吸血與猛擊不疊加。",
+   "confidence": "medium"
+  },
+  "DA_Nasus19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      100,
+      130,
+      225
+     ],
+     "scale": "AP",
+     "hits": 5,
+     "duration": 5,
+     "note": "治療（每秒一次，5秒）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      70
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "note": "傷害（2格領域）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "範圍內友軍每秒回復20/30/50",
+    "傷害與迷倒僅限最大生命低於納瑟斯的敵軍",
+    "迷倒控制（時長未標示）",
+    "被迷倒敵軍給經典英雄的增益"
+   ],
+   "assumptions": "自身治療為每秒一次、持續5秒（hits 5，共500/650/1125）。傷害句沒寫「每秒」，以施放時對2格領域內敵軍（3名）各造成一次計，未套用「最大生命低於納瑟斯」條件，可能高估。",
+   "confidence": "medium"
+  },
+  "DA_Neeko19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      70,
+      105,
+      155
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 3,
+     "note": "彩帶（3條）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "擊殺時永久獲得1%魔攻"
+   ],
+   "assumptions": "3條彩帶皆朝當前目標拋出，以單體、每次施放命中3次計。",
+   "confidence": "high"
+  },
+  "DA_Nidalee19": {
+   "trigger": "mana",
+   "lock": 0.625,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      150,
+      225,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 3.552,
+     "note": "撲擊派對（4次猛撲，平均減半）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      175,
+      262.5,
+      1000
+     ],
+     "scale": "AP",
+     "note": "生命之舞治療（平均減半）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      360,
+      540,
+      3000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 0.5,
+     "note": "長矛（平均減半）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      80,
+      120,
+      500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 1.5,
+     "note": "花朵×3（1格範圍，平均減半）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "形態切換規則未說明（以兩形態各半平均）",
+    "3星99次猛撲與每次+75%",
+    "猛撲位移"
+   ],
+   "assumptions": "說明沒寫何時切換美洲獅／人類形態，故每次施放以兩形態各半平均（傷害 hits×0.5、治療數值減半、lock 取 0.5 與 0.75 的平均）。猛撲「逐次+40%」比照彈跳遞減以複利計（1+1.4+1.96+2.744=7.104，若為線性則 6.4），3星的99次猛撲無法用同一個 hits 表示。",
+   "confidence": "low"
+  },
+  "DA_Nunu19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [],
+   "passive": [],
+   "unmodeled": [
+    "迪斯可球滾動傷害120/180/1500（未寫多久命中一次）",
+    "施放：球的大小與傷害+30%/30%/200%（球傷害未建模）",
+    "魔力回復10/10/40",
+    "跑速提升"
+   ],
+   "assumptions": "主要輸出是持續滾動的迪斯可球，但說明沒寫多久命中一次，無法換算成每秒傷害，故未建模；估算只剩普攻，會嚴重低估。",
+   "confidence": "low"
+  },
+  "DA_Olaf19": {
+   "trigger": "none",
+   "lock": 0,
+   "onCast": [],
+   "passive": [
+    {
+     "kind": "heal",
+     "v": [
+      12,
+      16,
+      25
+     ],
+     "scale": "AP",
+     "every": 1,
+     "untilEnd": true,
+     "note": "普攻治療（魔攻部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      6.5,
+      12,
+      21
+     ],
+     "scale": "HP",
+     "every": 1,
+     "untilEnd": true,
+     "note": "普攻治療（生命部分）"
+    }
+   ],
+   "unmodeled": [
+    "死亡時改為回復滿血並+100%攻速，之後每秒損失22%最大生命"
+   ],
+   "assumptions": "最大法力為0，沒有主動施放；普攻治療的生命部分1★用顯示值6.5（敘述的19為四捨五入），2★/3★為敘述總量減魔攻部分（12/21）。死亡時回滿血並+100%攻速的復活效果無法用現有效果表示，耐久與輸出都會被低估。",
+   "confidence": "low"
+  },
+  "DA_Pyke19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      300,
+      470,
+      4000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "主要傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      90,
+      135,
+      800
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1.5,
+     "note": "次要傷害（X形範圍其他敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "處決門檻10%/10%/93%",
+    "被動：敵軍低於門檻時立即對其施放並衝刺回目標"
+   ],
+   "assumptions": "X形範圍內其他敵軍以1.5名計；處決與低血量時觸發的額外施放屬擊殺條件效果，未建模。",
+   "confidence": "medium"
+  },
+  "DA_Qiyana19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      210,
+      315,
+      475
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "傷害（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      70
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "傷害（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      105,
+      157.5,
+      237.5
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "次要傷害（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      22.5,
+      35
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "次要傷害（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      21,
+      31.5,
+      47.5
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "紅色+20%平均（主+次，物攻）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      3,
+      4.5,
+      7
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "紅色+20%平均（主+次，魔攻）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      15,
+      22.5,
+      33.93
+     ],
+     "scale": "AD",
+     "note": "綠色回復平均（物攻）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      2.14,
+      3.21,
+      5
+     ],
+     "scale": "AP",
+     "note": "綠色回復平均（魔攻）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "藍色：回復10魔力（約1/3次施放）",
+    "金色：獲得1金錢"
+   ],
+   "assumptions": "環刃依時間變色、無法對應施放次序，故取平均：紅/綠/藍各約1/3次施放（含金色的隨機效果），紅色＝主次傷害×20%×1/3，綠色＝對40護甲實際傷害×20%×1/3。直線上的其他敵軍以1名計（直線2名扣除目標）。",
+   "confidence": "medium"
+  },
+  "DA_Rakan19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      125,
+      210,
+      2400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 8,
+     "note": "傷害（每根羽毛）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      2400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 24,
+     "note": "3★額外24根羽毛"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "衝刺位移",
+    "短暫擊飛（未給秒數）"
+   ],
+   "assumptions": "羽毛數固定、分散在1格內敵軍，依規則以單體×羽毛數計；3★有32根，另加一個只在3★生效的24根效果補足。擊飛秒數未給，只是控制資訊，不影響傷害。",
+   "confidence": "high"
+  },
+  "DA_Rell19": {
+   "trigger": "mana",
+   "lock": 0.625,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      325,
+      400,
+      1000
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "節奏爆破者護盾（平均減半）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      104,
+      156,
+      1950
+     ],
+     "scale": "ARMR",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 6,
+     "duration": 4,
+     "note": "喇叭聲波（3喇叭×4秒，平均減半）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      125,
+      187,
+      39000
+     ],
+     "scale": "ARMR",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 0.5,
+     "note": "金屬小馬：中心敵軍（平均減半）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      187,
+      281,
+      39000
+     ],
+     "scale": "ARMR",
+     "dtype": "magic",
+     "split": true,
+     "hits": 0.5,
+     "note": "金屬小馬：2格內分攤（平均減半）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "騎乘切換規則未說明（以兩形態各半平均）",
+    "衝撞位移"
+   ],
+   "assumptions": "說明沒寫何時騎乘／下馬，故每次施放以兩形態各半平均（傷害 hits×0.5、護盾數值減半、lock 取 0.5 與 0.75 的平均）。3個喇叭各發4次聲波，聲波範圍沒寫，每道以命中1名計。",
+   "confidence": "low"
+  },
+  "DA_RenataGlasc19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      160,
+      240,
+      580
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 2,
+     "duration": 15,
+     "stacks": true,
+     "note": "目標2層毒素"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      160,
+      240,
+      580
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 1,
+     "duration": 15,
+     "stacks": true,
+     "note": "2名鄰近敵軍各1層毒素"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      3,
+      3,
+      3
+     ],
+     "targets": 3,
+     "note": "迷倒3秒"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "星等低於睿娜妲的敵軍迷倒延長為6秒",
+    "被迷倒敵軍給古典樂英雄的加成"
+   ],
+   "assumptions": "標示傷害視為每層毒素在15秒內的總傷害（目標2層、另2名鄰近敵軍各1層），重複施放會疊加新層數。原文「毒素層數會…造成」未寫「每層」，若160為全部層數合計，傷害應減半。",
+   "confidence": "medium"
+  },
+  "DA_Renekton19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "maxHp",
+     "v": [
+      180,
+      230,
+      325
+     ],
+     "scale": "AP",
+     "untilEnd": true,
+     "stacks": true,
+     "note": "最大生命（數據標為治療）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      100,
+      145,
+      240
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "旋轉傷害（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      76,
+      137,
+      246
+     ],
+     "scale": "HP",
+     "dtype": "physical",
+     "targets": 2,
+     "note": "旋轉傷害（生命部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "旋轉命中雷尼克頓周圍1格的敵軍（含當前目標），依「1格範圍內」以2名計；生命部分＝總傷害減物攻部分（約8%最大生命）。最大生命持續到戰鬥結束，推定重複施放可疊加。",
+   "confidence": "high"
+  },
+  "DA_Samira19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      31,
+      47,
+      70
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 10,
+     "note": "子彈（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      4,
+      6,
+      9
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 10,
+     "note": "子彈（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "暴擊時迷倒敵軍7秒",
+    "被迷倒敵軍賦予古典樂加成"
+   ],
+   "assumptions": "傷害未標類型；子彈以物攻縮放為主，依規則兩部分皆以物理傷害計（同批崔絲塔娜同型的物攻＋魔攻混合技能明確標示為物理）；10顆子彈未寫施放時間，以瞬發0.5秒計。",
+   "confidence": "medium"
+  },
+  "DA_Senna19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      175,
+      265,
+      450
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "轟擊（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      25,
+      35,
+      60
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "轟擊（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      262.5,
+      397.5,
+      675
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "nth": 2,
+     "note": "引爆（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      37.5,
+      52.5,
+      90
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "nth": 2,
+     "note": "引爆（魔攻部分）"
+    },
+    {
+     "kind": "buff",
+     "stat": "amp",
+     "v": [
+      0.08,
+      0.08,
+      0.08
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "stacks": true,
+     "nth": 2,
+     "note": "引爆+8%傷害增幅"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "擊殺被標記敵軍時的傷害增幅",
+    "換目標時需重新標記"
+   ],
+   "assumptions": "推定標記和引爆輪流發生：單數次施放只標記，雙數次施放在轟擊之外再引爆（nth 2）。引爆的「傷害」依同一技能推定為物理，數值是轟擊的150%（物攻262.5/397.5/675、魔攻37.5/52.5/90）；8%傷害增幅持續到戰鬥結束，推定每次引爆疊加一層。",
+   "confidence": "medium"
+  },
+  "DA_Seraphine19_Indie": {
+   "trigger": "mana",
+   "lock": 2.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      550,
+      825,
+      1160
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "duration": 2.5,
+     "note": "一連串音符（2.5秒內）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "閃耀新星升級：鄰近敵軍額外音符 20/30/45",
+    "超級巨星升級：所有敵軍高音音符 45/68/100"
+   ],
+   "assumptions": "以硬地音樂（基礎）形態建模；閃耀新星、超級巨星是她之後升級的專屬特性（資料中為獨立特性），比照特性升級未計入。2.5秒內持續施放，期間不普攻。",
+   "confidence": "medium"
+  },
+  "DA_Sett19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      200,
+      210,
+      220
+     ],
+     "scale": "AP",
+     "note": "治療（魔攻部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      28,
+      50,
+      91
+     ],
+     "scale": "HP",
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      49,
+      88,
+      159
+     ],
+     "scale": "HP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 2,
+     "note": "攻擊目標兩次"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "被動：從所有來源獲得的最大生命增加30%（只放大額外生命）",
+    "心鋼之聲升級"
+   ],
+   "assumptions": "治療的生命部分為敘述總量減魔攻部分（28/50/91）；兩次攻擊視為技能本身的兩段傷害（不是強化普攻），以瞬發計。被動只放大額外生命，在基礎屬性下沒有效果。",
+   "confidence": "medium"
+  },
+  "DA_Shyvana19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      350,
+      400,
+      1000
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾（魔攻部分）"
+    },
+    {
+     "kind": "shield",
+     "v": [
+      100,
+      180,
+      324
+     ],
+     "scale": "HP",
+     "duration": 4,
+     "note": "護盾（生命部分）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "buff",
+     "stat": "AS",
+     "v": [
+      1.5,
+      1.5,
+      2.5
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "聖龍形態攻速"
+    },
+    {
+     "kind": "maxHp",
+     "v": [
+      250,
+      450,
+      3000
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "聖龍形態生命"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      100,
+      150,
+      3000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "every": 3,
+     "untilEnd": true,
+     "note": "每3次普攻範圍傷害"
+    }
+   ],
+   "unmodeled": [
+    "變身條件（生命降至70%/70%/95%）"
+   ],
+   "assumptions": "近戰前排很快會掉到變身門檻，故以整場聖龍形態計（會高估開場幾秒）；150%攻速視為額外攻速加成。護盾生命部分＝說明總量減魔攻部分（約10%最大生命）。",
+   "confidence": "low"
+  },
+  "DA_Smeech19": {
+   "trigger": "interval",
+   "n": 4,
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      200,
+      300,
+      0
+     ],
+     "scale": "AP",
+     "duration": 3,
+     "note": "護盾（1★/2★ 3秒）"
+    },
+    {
+     "kind": "shield",
+     "v": [
+      0,
+      0,
+      40000
+     ],
+     "scale": "AP",
+     "duration": 10,
+     "note": "護盾（3★ 10秒）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      225,
+      350,
+      6600
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 3,
+     "note": "圓圈傷害（2格內）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      200,
+      300,
+      2600
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 4,
+     "note": "打擊傷害（4次）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      100,
+      150,
+      9800
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "每層節奏傷害（折算每次普攻）"
+    }
+   ],
+   "unmodeled": [
+    "節奏延後到下次施放才結算",
+    "釋放15層節奏獲得特性徽章並提高門檻"
+   ],
+   "assumptions": "依「每4秒施放」以 interval 觸發（不看魔力），4次打擊未給時間，鎖定以0.5秒計。節奏每次普攻取區間中間值2.5/2.5/7層，4次打擊各吃每層加成，折算為每次普攻附加 10/15/350×4×層數 的物理傷害；3★護盾持續10秒，另列一個效果。",
+   "confidence": "medium"
+  },
+  "DA_Sona19": {
+   "trigger": "interval",
+   "n": 3,
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      120,
+      180,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "note": "被動傷害（最靠近3名）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "被動傷害（3★額外2名）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      1750,
+      2750,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "nth": 8,
+     "note": "能量波傷害（均分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      9999999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "nth": 3,
+     "note": "能量波傷害（3★）"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      2,
+      2,
+      0
+     ],
+     "targets": 5,
+     "nth": 8,
+     "note": "能量波暈眩"
+    },
+    {
+     "kind": "cc",
+     "v": [
+      0,
+      0,
+      30
+     ],
+     "targets": 5,
+     "nth": 3,
+     "note": "能量波暈眩（3★）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "被動護盾給2/2/5名友軍",
+    "能量波護盾由友軍均分",
+    "無人能擋"
+   ],
+   "assumptions": "無法普攻，以每3秒一次的被動脈衝為觸發；每次脈衝回30/30/100魔力，第8次（3★為第3次）脈衝才集滿240放出能量波，所以1★/2★在15秒內放不出來。3★的10名目標上限只有5名敵軍，以只在3★生效的效果補足。",
+   "confidence": "high"
+  },
+  "DA_Swain19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "maxHp",
+     "v": [
+      220,
+      275,
+      400
+     ],
+     "scale": "AP",
+     "untilEnd": true,
+     "when": "first",
+     "note": "惡魔形態最大生命"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      20,
+      30,
+      48
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "untilEnd": true,
+     "when": "first",
+     "note": "每秒傷害（相鄰敵軍）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      275,
+      350,
+      475
+     ],
+     "scale": "AP",
+     "when": "later",
+     "note": "治療量"
+    },
+    {
+     "kind": "aura",
+     "v": [
+      5,
+      8,
+      12
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "untilEnd": true,
+     "stacks": true,
+     "when": "later",
+     "note": "傷害增加"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "首次施放進入惡魔形態並持續到戰鬥結束（stats 標為「治療」的220/275/400，依說明當成最大生命）；之後每次施放回復生命，並讓每秒傷害疊加一次。相鄰敵軍依對照表以1.5名計。",
+   "confidence": "high"
+  },
+  "DA_Syndra19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      350,
+      525,
+      850
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "扣殺"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      110,
+      165,
+      265
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "次要傷害（彈跳）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "排球彈跳到另一名敵軍（身後道具最少的那名），以獨立效果計1名。",
+   "confidence": "high"
+  },
+  "DA_Taliyah19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      200,
+      300,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 2,
+     "note": "飛岩（平均每次2塊）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      160,
+      240,
+      0
+     ],
+     "pctMaxHp": [
+      0.03,
+      0.04,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "nth": 3,
+     "note": "能量波（每第3次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      2000
+     ],
+     "pctMaxHp": [
+      0,
+      0,
+      0.5
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "能量波（3星每次）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "滑行位移",
+    "短暫擊飛（秒數未給）"
+   ],
+   "assumptions": "每3次施放中第3次改為能量波（nth 3），其餘2次各丟3塊飛岩，故飛岩以平均每次2塊計；3星每次都是能量波，另列只有3星數值的效果（飛岩3星記0）。直線以2名計，鎖定以丟飛岩的0.5秒計。",
+   "confidence": "medium"
+  },
+  "DA_Taric19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      275,
+      350,
+      500
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "給鄰近一名受傷友軍的護盾"
+   ],
+   "assumptions": "只計塔里克自身的護盾，給友軍的護盾不計。",
+   "confidence": "high"
+  },
+  "DA_Teemo19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      460,
+      725,
+      13337
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 4,
+     "hits": 0.7,
+     "note": "蘑菇傷害（距離衰減）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      85,
+      130,
+      1337
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "duration": 15,
+     "note": "蘑菇病毒（新感染）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "aura",
+     "v": [
+      5.667,
+      8.667,
+      89.133
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "untilEnd": true,
+     "note": "病毒（當前目標）"
+    }
+   ],
+   "unmodeled": [
+    "殭屍追擊與爆炸（擊殺觸發）"
+   ],
+   "assumptions": "病毒是感染狀態、不疊加：普攻讓當前目標持續感染，換算為每秒85/15的持續傷害，蘑菇另外新感染範圍內其餘3名。蘑菇距離衰減依目標表（每多1格多1名敵軍）推算平均倍率(100+80+60+40)%/4=0.7，以 hits 表示。",
+   "confidence": "medium"
+  },
+  "DA_Thresh19": {
+   "trigger": "mana",
+   "lock": 3,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      320,
+      440,
+      2000
+     ],
+     "scale": "AP",
+     "note": "治療量"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      50,
+      75,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "true",
+     "targets": 3,
+     "duration": 3,
+     "note": "生命汲取（敵方損失）"
+    },
+    {
+     "kind": "maxHp",
+     "v": [
+      150,
+      225,
+      3000
+     ],
+     "scale": "AP",
+     "untilEnd": true,
+     "stacks": true,
+     "note": "汲取所得最大生命（3名合計）"
+    },
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0.15,
+      0.15,
+      0.15
+     ],
+     "scale": "none",
+     "duration": 3,
+     "note": "汲取時續戰力"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "每6秒迷倒最遠敵軍12秒",
+    "迷倒賦予古典樂加成"
+   ],
+   "assumptions": "3秒汲取視為引導（lock 3）；汲取最大生命視為對最多3名敵軍各造成真實傷害，索瑞斯獲得合計的最大生命並保留到戰鬥結束。",
+   "confidence": "medium"
+  },
+  "DA_Tibbers19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      550,
+      650,
+      800
+     ],
+     "scale": "AP",
+     "duration": 4,
+     "note": "護盾"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "maxHp",
+     "v": [
+      300,
+      500,
+      800
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "暴怒最大生命"
+    }
+   ],
+   "unmodeled": [
+    "暴怒+100%物攻與+200%攻速（攻速6秒內衰減）",
+    "施放時重置暴怒攻速衰減",
+    "安妮陣亡觸發暴怒"
+   ],
+   "assumptions": "暴怒在生命降到30%時觸發，陣亡前一定會觸發，所以最大生命+300/500/800以被動計入耐久。暴怒的物攻和攻速要看什麼時候掉血，時間點無法推定，不計入輸出。",
+   "confidence": "medium"
+  },
+  "DA_Tristana19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      135,
+      205,
+      310
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "炸彈（物攻部分，前2顆）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      20,
+      30
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "炸彈（魔攻部分，前2顆）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      270,
+      410,
+      620
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "最後一擊（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      40,
+      60
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "最後一擊（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "「最後一擊」（最終傷害＝炸彈的200%）解讀為3顆炸彈中最後一顆改為造成雙倍傷害（2名敵軍各150、1名300），不是額外多一擊；該擊未標類型，依同技能視為物理傷害。",
+   "confidence": "medium"
+  },
+  "DA_TwistedFate19": {
+   "trigger": "mana",
+   "lock": 0,
+   "onCast": [
+    {
+     "kind": "empower",
+     "attacks": 5,
+     "replace": true,
+     "asBonus": 1,
+     "v": [
+      110,
+      165,
+      2000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "卡牌（目標）"
+    },
+    {
+     "kind": "empower",
+     "attacks": 5,
+     "v": [
+      30,
+      45,
+      1000
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "note": "次要傷害（2名鄰近敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "抽牌戰利品（金錢/英雄/禮盒）"
+   ],
+   "assumptions": "5次強化普攻取代原本普攻並有+100%攻速；副目標傷害另列一個強化效果，不重複計攻速與取代。",
+   "confidence": "high"
+  },
+  "DA_Varus19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      245,
+      370,
+      590
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "傷害（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      70
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "note": "傷害（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      122.5,
+      185,
+      295
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1.5,
+     "note": "次要傷害（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      15,
+      22.5,
+      35
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1.5,
+     "note": "次要傷害（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "緩速20%（降低攻速）持續4秒"
+   ],
+   "assumptions": "次要傷害為主要傷害的50%，物攻和魔攻部分分別計算；次要傷害未標類型，依同技能的主要傷害推定為物理；相鄰敵軍以1.5名計。",
+   "confidence": "high"
+  },
+  "DA_Vayne19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "empower",
+     "v": [
+      175,
+      265,
+      2400
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "attacks": 3,
+     "replace": true,
+     "note": "惡魔力量（物理）"
+    },
+    {
+     "kind": "empower",
+     "v": [
+      0,
+      0,
+      0
+     ],
+     "pctMaxHp": [
+      0.015,
+      0.025,
+      0.2
+     ],
+     "scale": "none",
+     "dtype": "true",
+     "targets": 1,
+     "attacks": 3,
+     "replace": true,
+     "note": "最大生命真實傷害"
+    },
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0.4,
+      0.4,
+      0.4
+     ],
+     "scale": "AP",
+     "duration": 2,
+     "note": "翻滾續戰力（施放觸發）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "受到攻擊時觸發的翻滾續戰力（冷卻4秒）",
+    "翻滾位移"
+   ],
+   "assumptions": "續戰力說明寫120%，但各星級數值為40%（120%不合理），採用40%，且只計施放觸發的那次。強化的3次普攻以技能傷害取代原本普攻傷害；施放會觸發翻滾（位移），不算只強化普攻的施放，依位移慣例鎖定0.75秒。",
+   "confidence": "medium"
+  },
+  "DA_Vi19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "shield",
+     "v": [
+      300,
+      400,
+      2500
+     ],
+     "scale": "AP",
+     "duration": 2,
+     "note": "護盾"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      130,
+      200,
+      0
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 5,
+     "note": "猛擊（5次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      1500
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 40,
+     "note": "猛擊（3星40次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      35,
+      55,
+      0
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 5,
+     "note": "次要傷害（2格內其他）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      500
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 40,
+     "note": "次要傷害（3星40次）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "友軍護盾",
+    "電子舞曲升級"
+   ],
+   "assumptions": "次要傷害視為每次猛擊都觸發，「2格內其他敵軍」以2名計（2格內3名扣除目標）；3星猛擊40次另列只有3星數值的效果。猛擊動作時間未給，鎖定以瞬發0.5秒計。",
+   "confidence": "medium"
+  },
+  "DA_Viego19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      26,
+      40,
+      63
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 10,
+     "note": "劍（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      3,
+      5,
+      7
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 10,
+     "note": "劍（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "每參與8次擊殺永久+1把劍"
+   ],
+   "assumptions": "10把劍全部刺向當前目標；每把劍拆成物攻與魔攻兩個效果，兩者皆為物理傷害。",
+   "confidence": "high"
+  },
+  "DA_Vladimir19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      110,
+      165,
+      999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "note": "傷害（最近3名）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      400,
+      640,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 5,
+     "hits": 0.8,
+     "nth": 5,
+     "note": "吊燈傷害（每第5次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      9999
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 5,
+     "hits": 0.8,
+     "note": "吊燈傷害（3星每次）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "buff",
+     "stat": "omnivamp",
+     "v": [
+      0.3,
+      0.3,
+      1
+     ],
+     "scale": "none",
+     "untilEnd": true,
+     "note": "全能吸血"
+    }
+   ],
+   "unmodeled": [
+    "迷倒3秒",
+    "受減益敵軍被迷倒"
+   ],
+   "assumptions": "吊燈是額外效果（不取代主動），1-2星每第5次、3星每次施放，3星部分另列；距離衰減依目標表推算5名平均倍率(100+90+80+70+60)%/5=0.8，以 hits 表示。迷倒依規則不計。",
+   "confidence": "medium"
+  },
+  "DA_Wukong19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      400,
+      500,
+      2000
+     ],
+     "scale": "AP",
+     "note": "治療（魔攻部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      108,
+      194,
+      350
+     ],
+     "scale": "HP",
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      2500
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 3,
+     "hits": 1,
+     "note": "分身穿透（2格範圍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "竊取雙防（每名敵軍5點，返回後悟空獲得）"
+   ],
+   "assumptions": "6個分身在2格範圍內朝四周來回，視為範圍內每名敵軍被穿透一次（targets 3）。治療生命部分＝說明總量減魔攻部分（約8%最大生命）。",
+   "confidence": "medium"
+  },
+  "DA_Xayah19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      23,
+      35,
+      150
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 30,
+     "note": "羽毛（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      3,
+      5,
+      16
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 30,
+     "note": "羽毛（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      150
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 30,
+     "note": "3★額外30根（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      16
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 30,
+     "note": "3★額外30根（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "每根羽毛降低目標1點物防"
+   ],
+   "assumptions": "羽毛全打當前目標（targets 1、hits 30），3★的60根以額外一組30根表示。每根羽毛降1物防，一次施放就讓目標物防降約30（基準只有40），引擎無法表示，未計入；後續羽毛與普攻傷害會被明顯低估。",
+   "confidence": "medium"
+  },
+  "DA_Yasuo19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      180,
+      270,
+      1400
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "note": "突刺（直線）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      400,
+      600,
+      2500
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "nth": 3,
+     "note": "擊飛傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      180,
+      270,
+      0
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "nth": 3,
+     "note": "猛擊物攻（1-2★，1格內）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      0
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 1,
+     "nth": 3,
+     "note": "猛擊魔攻（1-2★，1格內）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      2000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 3,
+     "hits": 1,
+     "nth": 3,
+     "note": "猛擊物攻（3★，2格內）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      200
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 3,
+     "hits": 1,
+     "nth": 3,
+     "note": "猛擊魔攻（3★，2格內）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "擊飛控制（未給秒數）"
+   ],
+   "assumptions": "每次施放都有直線突刺，每第3次施放另加擊飛與猛擊（不取代突刺）。猛擊範圍1★/2★為1格內（2名）、3★為2格內（3名），依星級拆成兩組效果、另一星級填0。",
+   "confidence": "medium"
+  },
+  "DA_Yone19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      42,
+      63,
+      0
+     ],
+     "scale": "ADorAP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 10,
+     "note": "打擊（1-2★共10次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      0,
+      0,
+      350
+     ],
+     "scale": "ADorAP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 30,
+     "note": "打擊（3★共30次）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      235,
+      350,
+      1500
+     ],
+     "scale": "ADorAP",
+     "dtype": "physical",
+     "targets": 1,
+     "hits": 1,
+     "note": "最終斬擊"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "心鋼之聲升級（再2次斬擊、無視30%物防）",
+    "普攻依物攻/魔攻較高者縮放（引擎普攻只算物攻）"
+   ],
+   "assumptions": "被動寫明技能取物攻/魔攻較高者縮放，故用 ADorAP；被動的普攻傷害等於本身物攻、沒有「額外」字樣，視為一般普攻不另計。打擊1★/2★共10次、3★共30次（依星級拆成兩組、另一星級填0），分散於最多3名敵軍，以單體計；未給施放時間，以突進類0.75秒計。",
+   "confidence": "medium"
+  },
+  "DA_Yorick19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "heal",
+     "v": [
+      104,
+      187,
+      337
+     ],
+     "scale": "HP",
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      475,
+      565,
+      2000
+     ],
+     "scale": "AP",
+     "note": "治療（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      100,
+      150,
+      2400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 3,
+     "hits": 1,
+     "note": "最後音符（2格區域）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "2格區域每秒25/40/1250魔法傷害（獨奏持續時間未給）",
+    "獨奏施放時間未給（lock暫以0.5秒計）",
+    "緩速：降低敵軍攻速20%，持續4秒"
+   ],
+   "assumptions": "治療的生命部分＝總量減魔攻部分（104/187/337，約8%最大生命）；最後音符的「傷害」依同技能推定為魔法。獨奏持續時間未給，區域每秒傷害無法計算故未計入，施放時間也暫以瞬發計。",
+   "confidence": "low"
+  },
+  "DA_Yunara19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "onHit",
+     "v": [
+      14,
+      21,
+      33
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 1,
+     "untilEnd": true,
+     "stacks": true,
+     "note": "法球（物攻部分）"
+    },
+    {
+     "kind": "onHit",
+     "v": [
+      3,
+      5,
+      7
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 1,
+     "untilEnd": true,
+     "stacks": true,
+     "note": "法球（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [],
+   "assumptions": "法球持續到戰鬥結束；若不疊加，之後的施放沒有效果，故推定每次施放多 1 顆。",
+   "confidence": "medium"
+  },
+  "DA_Yuumi19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      195,
+      295,
+      1500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "note": "旋轉唱片"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      312,
+      472,
+      2400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "nth": 4,
+     "note": "唱片堆倒下（目標）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      312,
+      472,
+      2400
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "split": true,
+     "hits": 1,
+     "nth": 4,
+     "note": "唱片堆倒下（鄰近4名合計）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "唱片每秒降低目標1魔防"
+   ],
+   "assumptions": "唱片都疊在同一目標上（目標死亡時唱片會轉移），每第4次施放倒下：4張唱片總傷害的40%＝312/472/2400，對目標一次，另由4名鄰近敵軍分攤同額一次。",
+   "confidence": "medium"
+  },
+  "DA_Zac19": {
+   "trigger": "mana",
+   "lock": 2.75,
+   "onCast": [
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0.15,
+      0.15,
+      0
+     ],
+     "scale": "none",
+     "duration": 2,
+     "note": "蓄力續戰力（1-2★，2秒）"
+    },
+    {
+     "kind": "buff",
+     "stat": "durability",
+     "v": [
+      0,
+      0,
+      0.5
+     ],
+     "scale": "none",
+     "duration": 1,
+     "note": "蓄力續戰力（3★，1秒）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      156,
+      281,
+      505
+     ],
+     "scale": "HP",
+     "note": "治療（生命部分）"
+    },
+    {
+     "kind": "heal",
+     "v": [
+      475,
+      525,
+      2500
+     ],
+     "scale": "AP",
+     "note": "治療（魔攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      250,
+      375,
+      3500
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 2,
+     "hits": 1,
+     "note": "撞擊（相鄰敵軍）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "短暫擊飛（未給秒數）",
+    "3★蓄力只有1秒（lock仍以2.75秒計）"
+   ],
+   "assumptions": "治療的生命部分＝總量減魔攻部分（156/281/505，約12%最大生命）；續戰力推定只在蓄力期間（1★/2★ 2秒、3★ 1秒，依星級拆成兩組、另一星級填0）。撞擊目標後對相鄰敵軍造成傷害，目標也在範圍內，故以1格內2名計；lock＝蓄力2秒＋飛躍0.75秒。",
+   "confidence": "medium"
+  },
+  "DA_Zeri19": {
+   "trigger": "mana",
+   "lock": 0.75,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      125,
+      190,
+      1000
+     ],
+     "scale": "AD",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 6,
+     "pen": 0.35,
+     "note": "雷射（物攻部分）"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      30,
+      45,
+      500
+     ],
+     "scale": "AP",
+     "dtype": "physical",
+     "targets": 2,
+     "hits": 6,
+     "pen": 0.35,
+     "note": "雷射（魔攻部分）"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "四處衝刺位移"
+   ],
+   "assumptions": "「對命中的敵軍」視為雷射直線穿過，以2名計；施放含衝刺，鎖定取0.75秒（實際持續時間未給）。",
+   "confidence": "medium"
+  },
+  "DA_Ziggs19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      155,
+      235,
+      355
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "note": "主要傷害"
+    },
+    {
+     "kind": "damage",
+     "v": [
+      70,
+      105,
+      160
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1.5,
+     "note": "次要傷害（相鄰敵軍）"
+    }
+   ],
+   "passive": [
+    {
+     "kind": "onHit",
+     "v": [
+      37,
+      56,
+      84
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "every": 1,
+     "untilEnd": true,
+     "note": "普攻附加傷害"
+    }
+   ],
+   "unmodeled": [],
+   "assumptions": "相鄰敵軍以 1.5 名計。",
+   "confidence": "high"
+  },
+  "DA_Zoe19": {
+   "trigger": "mana",
+   "lock": 0.5,
+   "onCast": [
+    {
+     "kind": "damage",
+     "v": [
+      470,
+      705,
+      1200
+     ],
+     "scale": "AP",
+     "dtype": "magic",
+     "targets": 1,
+     "hits": 1,
+     "note": "彈力球"
+    }
+   ],
+   "passive": [],
+   "unmodeled": [
+    "目標死亡時溢出傷害彈跳至下一名敵軍"
+   ],
+   "assumptions": "彈力球只對命中的第一個敵軍造成傷害（單體）；溢出傷害轉移需目標死亡才觸發，屬擊殺條件效果，未計入。",
+   "confidence": "high"
+  }
+ }
+}
